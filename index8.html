@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>8 Mart Təbriki</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ff9ccf,#ffcce5);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.glass{
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.2);
+border-radius:20px;
+padding:30px;
+width:320px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.15);
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+}
+
+button{
+background:#ff4fa0;
+border:none;
+padding:12px;
+color:white;
+border-radius:10px;
+cursor:pointer;
+width:100%;
+}
+
+#gift{
+font-size:80px;
+cursor:pointer;
+transition:0.5s;
+}
+
+#gift.open{
+transform:rotateY(180deg) scale(1.2);
+}
+
+#message{
+opacity:0;
+margin-top:20px;
+font-size:20px;
+color:#fff;
+animation:fade 2s forwards;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glass" id="app"></div>
+
+<script>
+
+const url = new URLSearchParams(location.search)
+
+if(url.has("name")){
+
+const name = url.get("name")
+const msg = url.get("msg")
+
+document.getElementById("app").innerHTML = `
+<h2>🎀 8 Martın Mübarək</h2>
+
+<div id="gift">🎁</div>
+
+<div id="message">
+<b>${name}</b><br>
+${msg}
+</div>
+`
+
+const gift = document.getElementById("gift")
+const message = document.getElementById("message")
+
+gift.onclick = () => {
+
+gift.classList.add("open")
+message.style.opacity = 1
+
+}
+
+}else{
+
+document.getElementById("app").innerHTML = `
+
+<h2>8 Mart Təbrik Generatoru</h2>
+
+<input id="name" placeholder="Ad yaz">
+<textarea id="msg" placeholder="Mesaj yaz"></textarea>
+
+<button onclick="create()">Link yarat</button>
+
+<div id="result"></div>
+`
+
+}
+
+function create(){
+
+const name = encodeURIComponent(document.getElementById("name").value)
+const msg = encodeURIComponent(document.getElementById("msg").value)
+
+const link = location.origin + location.pathname + "?name="+name+"&msg="+msg
+
+document.getElementById("result").innerHTML =
+`<p>Hazır link:</p>
+<input value="${link}">
+`
+
+}
+
+</script>
+
+</body>
+</html>
